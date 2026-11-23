@@ -71,16 +71,53 @@ if (window.theme) {
 // Ensure theme is reflected (in case body wasn't ready when inline script ran)
 reflectPreference();
 
+function toggleTheme(): void {
+  themeValue = themeValue === LIGHT ? DARK : LIGHT;
+  window.theme?.setTheme(themeValue);
+  setPreference();
+}
+
+function toggleThemeWithTransition(event: MouseEvent): void {
+  if (
+    event.detail === 0 ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !document.startViewTransition ||
+    !CSS.supports("selector(:active-view-transition-type(theme-switch))")
+  ) {
+    toggleTheme();
+    return;
+  }
+
+  const { clientX: x, clientY: y } = event;
+  const radius = Math.ceil(
+    Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    )
+  );
+
+  const transition = document.startViewTransition({
+    types: ["theme-switch"],
+    update: () => {
+      const { style } = document.documentElement;
+      style.setProperty("--theme-reveal-origin", `${x}px ${y}px`);
+      style.setProperty("--theme-reveal-radius", `${radius}px`);
+      toggleTheme();
+    },
+  });
+
+  // A new view transition can skip this animation without skipping the update.
+  void transition.ready.catch(() => {});
+}
+
 function setThemeFeature(): void {
   // set on load so screen readers can get the latest value on the button
   reflectPreference();
 
   // now this script can find and listen for clicks on the control
-  document.querySelector("#theme-btn")?.addEventListener("click", () => {
-    themeValue = themeValue === LIGHT ? DARK : LIGHT;
-    window.theme?.setTheme(themeValue);
-    setPreference();
-  });
+  document
+    .querySelector<HTMLButtonElement>("#theme-btn")
+    ?.addEventListener("click", toggleThemeWithTransition);
 }
 
 // Set up theme features after page load
