@@ -37,6 +37,6 @@ caption: AE2 测试网络
 
 ## 网页桌宠
 
-站点通过 `web-mascot` 挂载 Neuron 桌宠，资源位于 `public/mascot_pack/`，页面切换时会自动释放并重新挂载。内置宠物素材使用 CC-BY-NC-SA-4.0，商业使用前需替换为自有素材；引擎代码遵循 GPL-3.0-or-later。详见 [web-mascot](https://github.com/CommentOut64/web-mascot)。
+站点通过 `web-mascot` 挂载 Neuron 和 Eviling 桌宠，资源位于 `public/mascot_pack/`。文章列表及其分页显示桌宠，进入文章详情页时会卸载。内置宠物素材使用 CC-BY-NC-SA-4.0，商业使用前需替换为自有素材；引擎代码遵循 GPL-3.0-or-later。详见 [web-mascot](https://github.com/CommentOut64/web-mascot)。
 
 开发与 CI 使用 Node.js 24、pnpm 9.15.9。常用验证：`pnpm resources:check`、`pnpm lint`、`pnpm format:check`、`pnpm test`、`pnpm build`、`pnpm test:preview`。

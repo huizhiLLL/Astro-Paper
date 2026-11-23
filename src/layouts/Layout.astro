@@ -15,6 +15,7 @@ type Props = {
   pubDatetime?: Date;
   modDatetime?: Date | null;
   scrollSmooth?: boolean;
+  showMascot?: boolean;
 };
 
 const {
@@ -27,6 +28,7 @@ const {
   pubDatetime,
   modDatetime,
   scrollSmooth = false,
+  showMascot = true,
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.url);
@@ -164,7 +166,7 @@ const structuredData = {
   </head>
   <body>
     <slot />
-    <WebMascot />
+    {showMascot && <WebMascot />}
 
     <!-- Load full theme logic -->
     <script src="../scripts/theme.ts"></script>
