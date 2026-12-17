@@ -1,6 +1,6 @@
 ---
 title: 博客不是作品集，口喷才是对的
-pubDatetime: 2026-05-12T12:00:00+08:00
+pubDatetime: 2026-12-17T21:54:00+08:00
 draft: false
 featured: true
 tags:

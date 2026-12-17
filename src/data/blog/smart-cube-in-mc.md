@@ -1,5 +1,5 @@
 ---
-title: '【教程】如何做到用智能魔方在 MC 中玩魔方'
+title: 【教程】如何做到用智能魔方在 MC 中玩魔方
 pubDatetime: 2026-03-30T00:58:12+08:00
 draft: false
 featured: true
@@ -7,7 +7,7 @@ tags:
   - 魔方
   - MC
   - 教程
-description: '把智能魔方、键盘映射和 Minecraft 里的机械动力魔方串起来的实现思路。'
+description: 把智能魔方、键盘映射和 Minecraft 里的机械动力魔方串起来的实现思路。
 ---
 ## 前言
 

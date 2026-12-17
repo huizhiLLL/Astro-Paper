@@ -2,7 +2,7 @@
 title: 发布 DCTimer-BLE 后，我对软件开发理解的变化
 pubDatetime: 2026-05-21T10:55:00+08:00
 draft: false
-featured: true
+featured: false
 tags:
   - 软件
   - 魔方
